@@ -25,6 +25,7 @@ public class HomeController : Controller
 
     public IActionResult EnterMovie()
     {
+        ViewBag.Categories = _movieContext.Categories.ToList();
         return View();
     }
 
@@ -41,5 +42,36 @@ public class HomeController : Controller
         var movies = _movieContext.Movies.Include(x =>x.Category).ToList();
         return View(movies);
     }
+
+    public IActionResult Edit(int MovieId)
+    {
+        var recordToEdit = _movieContext.Movies.Single(x=>x.MovieId == MovieId);
+        ViewBag.Categories = _movieContext.Categories.ToList();
+        return View("EnterMovie", recordToEdit);
+    }
+
+    [HttpPost]
+    public IActionResult Edit(Movie updatedMovie)
+    {
+        _movieContext.Update(updatedMovie);
+        _movieContext.SaveChanges();
+        
+        return RedirectToAction("MovieList");
+    }
+
+    public IActionResult Delete(int MovieId)
+    {
+        var recordToDelete = _movieContext.Movies.Single(x => x.MovieId == MovieId);
+        return View(recordToDelete);
+    }
+
+    [HttpPost]
+    public IActionResult Delete(Movie recordToDelete)
+    {
+        _movieContext.Movies.Remove(recordToDelete);
+        _movieContext.SaveChanges();
+        return RedirectToAction("MovieList");
+    }
+    
     
 }

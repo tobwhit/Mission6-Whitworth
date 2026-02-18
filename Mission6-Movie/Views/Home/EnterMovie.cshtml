@@ -7,10 +7,9 @@
     
     <form method ="post">
         <fieldset>
-            <legend>Enter A Movie</legend>
-            <label asp-for="CategoryId">Category:</label>
-            <input asp-for="CategoryId" required/>
-            <br/>
+            <legend>Enter/Edit A Movie</legend>
+            <input type="hidden" asp-for="MovieId" />
+            
             <label asp-for="Title">Title:</label>
             <input asp-for="Title" required/>
             <br/>
@@ -19,6 +18,13 @@
             <br/>
             <label asp-for="Director">Director:</label>
             <input asp-for="Director" required/>
+            <br/>
+            <select asp-for="CategoryId">
+                @foreach (Category c in ViewBag.Categories)
+                {
+                    <option value="@c.CategoryId">@c.CategoryName</option>
+                }
+            </select>
             <br/>
             <label asp-for="Rating">Rating:</label>
             <select asp-for="Rating" required>
@@ -40,6 +46,7 @@
             <label asp-for="Notes">Notes:</label>
             <input type="text" maxlength="25" asp-for="Notes"/>
         </fieldset>
-        <button type="submit">Submit</button>
+        <button class="btn btn-info"type="submit">Submit</button>
+        <div asp-validation-summary="All"></div>
     </form>
 </div>
