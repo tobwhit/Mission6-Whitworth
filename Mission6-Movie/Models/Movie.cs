@@ -22,6 +22,6 @@ public class Movie
     public bool Edited  {get; set;}
     public string? LentTo {get; set;}
     [Required]
-    public int CopiedToPlex {get; set;}
+    public bool CopiedToPlex {get; set;}
     public string? Notes {get; set;}
 }

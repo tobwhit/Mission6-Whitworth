@@ -14,10 +14,10 @@
             <input asp-for="Title" required/>
             <br/>
             <label asp-for="Year">Year:</label>
-            <input type="number" asp-for="Year" required/>
+            <input type="number" asp-for="Year" min=1888 required/>
             <br/>
             <label asp-for="Director">Director:</label>
-            <input asp-for="Director" required/>
+            <input asp-for="Director"/>
             <br/>
             <select asp-for="CategoryId">
                 @foreach (Category c in ViewBag.Categories)
@@ -27,7 +27,7 @@
             </select>
             <br/>
             <label asp-for="Rating">Rating:</label>
-            <select asp-for="Rating" required>
+            <select asp-for="Rating">
                 <option value="G">G</option>
                 <option value="PG">PG</option>
                 <option value="PG-13">PG-13</option>
@@ -35,7 +35,13 @@
             </select>
             <br/>
             <label asp-for="Edited">Edited:</label>
-            <select asp-for="Edited">
+            <select asp-for="Edited" required>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            <br/>
+            <label asp-for="CopiedToPlex" required>Copied to Plex:</label>
+            <select asp-for="CopiedToPlex">
                 <option value="true">Yes</option>
                 <option value="false">No</option>
             </select>
