@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Mission6-Movie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0aaaf9b9086c1d030c65386da3e65f63b76071fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb676766c3f4ee19c0f697bbf615b486f0386130")]
 [assembly: System.Reflection.AssemblyProductAttribute("Mission6-Movie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Mission6-Movie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

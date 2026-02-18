@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Mission6_Movie.Models;
 
 namespace Mission6_Movie.Controllers;
@@ -34,4 +35,11 @@ public class HomeController : Controller
         _movieContext.SaveChanges();
         return View("Confirmation");
     }
+
+    public IActionResult MovieList()
+    {
+        var movies = _movieContext.Movies.Include(x =>x.Category).ToList();
+        return View(movies);
+    }
+    
 }
